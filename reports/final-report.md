@@ -6,7 +6,7 @@
 
 Η επιλογή του αντικειμένου που θα γίνει evict είναι κρίσιμη, επειδή επηρεάζει άμεσα το cache hit rate και τον χρόνο εκτέλεσης. Οι αλγόριθμοι που εξετάζονται χρησιμοποιούν διαφορετικές πληροφορίες από το ιστορικό προσβάσεων. Για παράδειγμα, ο LRU βασίζεται στο πόσο πρόσφατα χρησιμοποιήθηκε ένα αντικείμενο, ο LFU στο πόσο συχνά χρησιμοποιήθηκε, ενώ πιο σύνθετοι αλγόριθμοι, όπως οι LIRS, 2Q και ARC, προσπαθούν να συνδυάσουν recency, frequency και ιστορικό προηγούμενων evictions.
 
-Η εργασία υλοποιείται σε Java. Η επιλογή αυτή έγινε επειδή η Java παρέχει ισχυρές δομές δεδομένων, καλή υποστήριξη για streaming αρχείων μεγάλου μεγέθους και είναι γλώσσα με την οποία υπάρχει ήδη εξοικείωση. Παρότι η Python είναι συνηθισμένη επιλογή για πειραματικά projects, εδώ προτιμήθηκε μια πιο οργανωμένη Java/Maven δομή, ώστε ο κώδικας να παραμείνει καθαρός, επεκτάσιμος και κοντά σε πρακτικές ανάπτυξης που χρησιμοποιούνται σε πραγματικά projects.
+Η εργασία υλοποιείται σε Java. Η επιλογή αυτή έγινε επειδή η Java παρέχει έτοιμες και αξιόπιστες δομές δεδομένων, καλή υποστήριξη για ανάγνωση μεγάλων αρχείων και είναι γλώσσα με την οποία υπάρχει εξοικείωση στην ομάδα. Παρότι η Python είναι συνηθισμένη επιλογή για πειραματικά projects αλγορίθμων, προτιμήθηκε μια απλή Java/Maven δομή, ώστε ο κώδικας να είναι πιο οργανωμένος, ευανάγνωστος και εύκολος στην επέκταση.
 
 ## 2. Περιγραφή Προβλήματος
 
@@ -85,6 +85,8 @@ Cache Hit Rate (%) = (hits / requests) * 100
 
 ## 6. Αλγόριθμοι Cache Replacement
 
+Ο ψευδοκώδικας των αλγορίθμων δίνεται σε απλή αγγλική μορφή, ώστε να μοιάζει περισσότερο με κώδικα και να είναι πιο εύκολη η αντιστοίχιση με την Java υλοποίηση.
+
 ### 6.1 Least Recently Used (LRU)
 
 Ο LRU είναι ένας από τους πιο κλασικούς αλγορίθμους cache replacement. Η βασική ιδέα είναι ότι όταν χρειάζεται να απομακρυνθεί ένα αντικείμενο από την cache, επιλέγεται εκείνο που χρησιμοποιήθηκε λιγότερο πρόσφατα. Ο αλγόριθμος βασίζεται στην υπόθεση ότι αντικείμενα που χρησιμοποιήθηκαν πρόσφατα έχουν μεγαλύτερη πιθανότητα να ζητηθούν ξανά σύντομα.
@@ -111,9 +113,9 @@ function access(objectId):
     else:
         misses = misses + 1
         if cache is full:
-            victim = object at back of recency list
+            victim = last object in recencyList
             remove victim from cache
-        insert objectId at front of recency list
+        insert objectId at front of recencyList
 ```
 
 #### Πολυπλοκότητα
@@ -292,4 +294,3 @@ TODO: Να συμπληρωθεί μετά τα πειράματα.
 - Song Jiang, Xiaodong Zhang, "LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance", ACM SIGMETRICS 2002: https://dl.acm.org/doi/10.1145/511399.511340
 - Donghee Lee et al., "LRFU: A Spectrum of Policies that Subsumes the Least Recently Used and Least Frequently Used Policies", IEEE Transactions on Computers, 2001: https://ieeexplore.ieee.org/document/970573
 - Nimrod Megiddo, Dharmendra S. Modha, "ARC: A Self-Tuning, Low Overhead Replacement Cache", FAST 2003 / IEEE: https://ieeexplore.ieee.org/document/1297303
-
